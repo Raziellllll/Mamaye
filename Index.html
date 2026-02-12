@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mamaye Website ❤️</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .floating-hearts {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 3rem;
+      animation: float 2s ease-in-out infinite alternate;
+    }
+    @keyframes float {
+      0% { transform: translate(-50%, 0); opacity: 0.5; }
+      100% { transform: translate(-50%, -30px); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-r from-pink-200 via-purple-200 to-indigo-200 p-6 relative overflow-hidden">
+
+  <!-- Audio -->
+  <audio id="mamaye-audio" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating Hearts -->
+  <div class="floating-hearts">💖 💕 💗 💞 💓</div>
+
+  <h1 class="text-4xl md:text-6xl font-extrabold mb-4 text-center drop-shadow-lg">
+    For My Queen, Mamaye 👑💖
+  </h1>
+
+  <button id="play-music" class="mb-6 rounded-2xl text-lg px-6 py-3 shadow-lg hover:scale-105 transition-transform">
+    ▶ Play Music Mamaye 🎵
+  </button>
+
+  <!-- Language Tabs -->
+  <div id="tabs" class="flex flex-wrap gap-2 justify-center mb-8 max-w-5xl"></div>
+
+  <!-- Language Card -->
+  <div id="card" class="rounded-3xl shadow-2xl p-12 text-center text-3xl md:text-4xl font-bold tracking-wide"></div>
+
+  <div class="mt-10 text-center">
+    <p class="text-lg font-medium">
+      No matter the language, my heart speaks the same truth — I love you forever, Mamaye 🌍❤️
+    </p>
+    <p class="mt-4 text-xl font-semibold italic">
+      — From your first born daughter 💕
+    </p>
+  </div>
+
+  <script>
+    const languages = [
+      { name: "English", text: "I love you, Mamaye ❤️", color: "bg-pink-300" },
+      { name: "Amharic", text: "እናቴ ማማዬ እወድሻለሁ ❤️", color: "bg-yellow-300" },
+      { name: "Spanish", text: "Te quiero, Mamaye ❤️", color: "bg-red-300" },
+      { name: "French", text: "Je t’aime, Mamaye ❤️", color: "bg-blue-300" },
+      { name: "Arabic", text: "أحبك يا مامايا ❤️", color: "bg-green-300" },
+      { name: "German", text: "Ich liebe dich, Mamaye ❤️", color: "bg-purple-300" },
+      { name: "Italian", text: "Ti voglio bene, Mamaye ❤️", color: "bg-orange-300" },
+      { name: "Portuguese", text: "Eu te amo, Mamaye ❤️", color: "bg-rose-300" },
+      { name: "Chinese", text: "妈妈，我爱你 Mamaye ❤️", color: "bg-indigo-300" },
+      { name: "Japanese", text: "ママエ、愛してる ❤️", color: "bg-teal-300" },
+      { name: "Korean", text: "마마예 사랑해 ❤️", color: "bg-lime-300" },
+      { name: "Hindi", text: "ममाये, मैं आपसे प्यार करता/करती हूँ ❤️", color: "bg-amber-300" },
+      { name: "Swahili", text: "Nakupenda Mamaye ❤️", color: "bg-cyan-300" },
+      { name: "Russian", text: "Я люблю тебя, Mamaye ❤️", color: "bg-fuchsia-300" },
+      { name: "Turkish", text: "Seni seviyorum, Mamaye ❤️", color: "bg-emerald-300" },
+      { name: "Greek", text: "Σ'αγαπώ, Mamaye ❤️", color: "bg-sky-300" },
+      { name: "Dutch", text: "Ik hou van je, Mamaye ❤️", color: "bg-violet-300" },
+      { name: "Polish", text: "Kocham cię, Mamaye ❤️", color: "bg-pink-400" },
+      { name: "Swedish", text: "Jag älskar dig, Mamaye ❤️", color: "bg-blue-400" },
+      { name: "Norwegian", text: "Jeg elsker deg, Mamaye ❤️", color: "bg-green-400" },
+      { name: "Danish", text: "Jeg elsker dig, Mamaye ❤️", color: "bg-yellow-400" },
+      { name: "Finnish", text: "Rakastan sinua, Mamaye ❤️", color: "bg-orange-400" },
+      { name: "Hebrew", text: "אני אוהב/אוהבת אותך, Mamaye ❤️", color: "bg-purple-400" },
+      { name: "Thai", text: "ฉันรักคุณ Mamaye ❤️", color: "bg-red-400" },
+      { name: "Vietnamese", text: "Con yêu mẹ Mamaye ❤️", color: "bg-teal-400" },
+      { name: "Filipino", text: "Mahal kita, Mamaye ❤️", color: "bg-indigo-400" },
+      { name: "Romanian", text: "Te iubesc, Mamaye ❤️", color: "bg-rose-400" },
+      { name: "Ukrainian", text: "Я люблю тебе, Mamaye ❤️", color: "bg-cyan-400" },
+      { name: "Czech", text: "Miluji tě, Mamaye ❤️", color: "bg-lime-400" },
+      { name: "Malay", text: "Saya sayang kamu, Mamaye ❤️", color: "bg-amber-400" }
+    ];
+
+    const tabsDiv = document.getElementById('tabs');
+    const cardDiv = document.getElementById('card');
+    let activeTab = languages[0];
+
+    function renderTabs() {
+      tabsDiv.innerHTML = '';
+      languages.forEach(lang => {
+        const btn = document.createElement('button');
+        btn.textContent = lang.name;
+        btn.className = 'rounded-2xl shadow-md px-4 py-2 hover:scale-105 transition-transform';
+        btn.onclick = () => {
+          activeTab = lang;
+          renderCard();
+        };
+        tabsDiv.appendChild(btn);
+      });
+    }
+
+    function renderCard() {
+      cardDiv.textContent = activeTab.text;
+      cardDiv.className = `rounded-3xl shadow-2xl p-12 text-center text-3xl md:text-4xl font-bold tracking-wide ${activeTab.color}`;
+    }
+
+    renderTabs();
+    renderCard();
+
+    document.getElementById('play-music').onclick = () => {
+      document.getElementById('mamaye-audio').play();
+    };
+  </script>
+</body>
+</html>
